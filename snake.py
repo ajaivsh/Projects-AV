@@ -16,14 +16,13 @@ GREEN = (46, 204, 113)
 DARK_GREEN = (39, 174, 96)
 RED = (231, 76, 60)
 GRAY = (40, 40, 40)
-score = 0
+
 # Setup display and clock
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Snake Game")
 clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 22, bold=True)
 
-   # returns "play" or "menu"
 def get_random_food(snake):
     """Spawn food on a grid cell not occupied by the snake."""
     while True:
@@ -44,7 +43,9 @@ def game_over_screen(score):
     screen.fill(BLACK)
     msg1 = font.render(f"Game Over! Final Score: {score}", True, RED)
     msg2 = font.render("Press R to Restart", True, WHITE)
-    msg4 = font.render("Press M to return to Main menu", True, WHITE)
+    msg4 = font.render("Press M to return to Main Menu", True, WHITE)
+
+    draw_grid()
 
     screen.blit(msg1, msg1.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 20)))
     screen.blit(msg2, msg2.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 30)))
@@ -67,7 +68,9 @@ def main_menu():
     msg1 = font.render(f"SNAKE", True, RED)
     msg2 = font.render("Press S to Start", True, WHITE)
     msg3 = font.render("Press Q to Quit",True,WHITE)
-    
+
+    draw_grid()
+
     screen.blit(msg1, msg1.get_rect(center=(WIDTH // 2, HEIGHT // 2 - 20)))
     screen.blit(msg2, msg2.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 30)))
     screen.blit(msg3, msg3.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 60)))
@@ -84,11 +87,12 @@ def main_menu():
                     return "quit"
         clock.tick(60)
 
-def main_game(score):
+def main_game():
     # Initial snake position (3 segments) and movement direction
     snake = [(100, 100), (80, 100), (60, 100)]
     direction = (CELL_SIZE, 0)  # Moving right
     food = get_random_food(snake)
+    score=0
 
     running = True
     while running:
@@ -172,13 +176,13 @@ def main_game(score):
 
 def main():
     state = "menu"
-    score = 0
+    score=0
 
     while state != "quit":
         if state == "menu":
             state = main_menu()
         elif state == "play":
-            score = main_game(score)
+            score = main_game()
             state = "game_over"
         elif state == "game_over":
             state = game_over_screen(score)
