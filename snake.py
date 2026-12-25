@@ -2,12 +2,14 @@ import random
 import sys
 import pygame
 
+#initialize pygame
 pygame.init()
 
 # Screen dimensions & grid settings
-WIDTH, HEIGHT = 640,480
-CELL_SIZE = 20
-FPS = 10  # Controls game speed
+CELL_SIZE = 30
+COLS, ROWS = 20, 14              
+WIDTH, HEIGHT = (COLS * CELL_SIZE, ROWS * CELL_SIZE)
+FPS = 8  # Controls game speed
 
 # Colors (R, G, B)
 WHITE = (255, 255, 255)
@@ -23,7 +25,6 @@ pygame.display.set_caption("Snake Game")
 clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 22, bold=True)
 
-
 def get_random_food(snake):
     """Spawn food on a grid cell not occupied by the snake."""
     while True:
@@ -37,13 +38,14 @@ def draw_grid():
     for x in range(0, WIDTH, CELL_SIZE):
         pygame.draw.line(screen, GREY, (x, 0), (x, HEIGHT))
     for y in range(0, HEIGHT, CELL_SIZE):
-    screen.fill(BLACK)
         pygame.draw.line(screen, GREY, (0, y), (WIDTH, y))
 
 def main_game():
     """Runs the game by drawing each frame"""
     # Initial snake position (3 segments) and movement direction
-    snake = [(100, 100), (80, 100), (60, 100)]
+    start_x = (COLS // 4) * CELL_SIZE
+    start_y = (ROWS // 2) * CELL_SIZE
+    snake = [(start_x - i * CELL_SIZE, start_y) for i in range(3)]
     direction = (CELL_SIZE, 0)  # Moving right
     food = get_random_food(snake)
     score=0
@@ -84,7 +86,8 @@ def main_game():
         # 2. Update Snake Position
         head_x, head_y = snake[0]
         new_head = ((head_x + direction[0]) % WIDTH,(head_y + direction[1]) % HEIGHT,)
-        # Check wall or self collision
+        
+        # Check self collision
         if ( new_head in snake):
             running = False
             continue
